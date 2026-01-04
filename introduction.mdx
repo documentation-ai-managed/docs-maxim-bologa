@@ -1,0 +1,97 @@
+---
+title: Introduction to Webeard
+description: Overview of Webeard, a SaaS platform for beard enthusiasts to connect, share styles, and access grooming resources.
+---
+
+## Overview
+
+Webeard connects beard enthusiasts worldwide. You share grooming tips, showcase styles, and discover resources tailored to your beard journey. Our mission empowers you to grow, style, and maintain the perfect beard through community and expert advice.
+
+<Callout kind="info">
+  Webeard serves over `10,000` active users with daily style uploads and grooming challenges.
+</Callout>
+
+## Key Features
+
+Discover what makes Webeard stand out. Explore these core capabilities designed for seamless beard care.
+
+<Columns cols={3}>
+  <Card title="Beard Community" icon="users" href="/community">
+    Connect with fellow enthusiasts. Join discussions, follow influencers, and participate in challenges.
+  </Card>
+  <Card title="Style Gallery" icon="image" href="/styles">
+    Upload and browse thousands of beard styles. Filter by length, shape, and trend.
+  </Card>
+  <Card title="Grooming Resources" icon="book-open" href="/resources">
+    Access tutorials, product reviews, and personalized grooming plans.
+  </Card>
+</Columns>
+
+## Who It's For
+
+Webeard targets beard growers at every stage. Whether you sport a stubble or a wizard-length beard, find value here.
+
+<Tabs>
+  <Tab title="Beginners" icon="zap">
+    Learn basics from oil selection to trimming techniques. Get starter kits and daily tips.
+  </Tab>
+  <Tab title="Experts" icon="award">
+    Advanced styling challenges and pro endorsements. Share your expertise and lead groups.
+  </Tab>
+  <Tab title="Groomers" icon="scissors">
+    Professional tools integration and client management. Track trends for salon services.
+  </Tab>
+</Tabs>
+
+## Quick Start
+
+Get up and running in minutes. Follow these steps to join the community.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://dashboard.example.com` and create your account with email or social login.
+  </Step>
+  <Step title="Build Profile" icon="edit-3">
+    Add your beard type, length, and photo. Set grooming goals.
+  </Step>
+  <Step title="Explore Styles" icon="search">
+    Browse the gallery and save favorites.
+  </Step>
+  <Step title="Integrate SDK" icon="code">
+    Add our JavaScript SDK for custom apps.
+
+    <CodeGroup tabs="npm,yarn">
+```bash
+npm install @webeard/sdk
+```
+```bash
+yarn add @webeard/sdk
+```
+    </CodeGroup>
+
+    ```javascript
+    import { Webeard } from '@webeard/sdk';
+
+    const client = new Webeard({ apiKey: `YOUR_API_KEY` });
+    const styles = await client.styles.fetch({ length: `>5cm` });
+    console.log(styles);
+    ```
+  </Step>
+</Steps>
+
+## Next Steps in Documentation
+
+Dive deeper with these guides.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Full setup from account to first post.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your API access and manage sessions.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Ready to grow? Start with the <a href="/quickstart">Quickstart guide</a> for hands-on setup.
+</Callout>

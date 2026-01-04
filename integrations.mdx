@@ -1,0 +1,155 @@
+---
+title: Integrations and Extensions
+description: Connect Webeard with other services to enhance your experience through third-party tools and automations.
+---
+
+## Overview
+
+Webeard integrates seamlessly with popular services to automate workflows and expand functionality. Share updates on social media, link grooming products from e-commerce platforms, receive notifications via webhooks, and build custom extensions using the API.
+
+<Columns cols={3}>
+  <Card title="Social Sharing" icon="share-2" href="#social-sharing">
+    Post beard care tips directly to your favorite platforms.
+  </Card>
+  <Card title="E-commerce Links" icon="shopping-bag" href="#ecommerce">
+    Promote grooming products with affiliate integrations.
+  </Card>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Get real-time notifications for new subscribers.
+  </Card>
+</Columns>
+
+## Social Media Sharing
+
+Connect Webeard to social platforms to automatically share content. Use the sharing API endpoints to post updates about grooming routines or promotions.
+
+<Tabs>
+  <Tab title="Twitter" icon="twitter">
+    Generate a share link and post tweets with beard care images.
+    
+    <CodeGroup tabs="JavaScript,cURL">
+      ````javascript
+      const response = await fetch('https://api.example.com/v1/share/twitter', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+        body: JSON.stringify({
+          text: 'Check out this epic beard style! #Webeard',
+          imageUrl: 'https://example.com/beard.jpg'
+        })
+      });
+      ````
+      ````bash
+      curl -X POST https://api.example.com/v1/share/twitter \
+        -H "Authorization: Bearer YOUR_API_KEY" \
+        -H "Content-Type: application/json" \
+        -d '{"text": "Check out this epic beard style! #Webeard", "imageUrl": "https://example.com/beard.jpg"}'
+      ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Instagram" icon="instagram">
+    Share stories and posts via the Instagram Graph API integration.
+    
+    <Callout kind="tip">
+      Ensure your Instagram account is connected in the Webeard dashboard.
+    </Callout>
+  </Tab>
+</Tabs>
+
+## E-commerce Links
+
+Link Webeard to stores like Shopify or Amazon for grooming products. Embed product recommendations in your content.
+
+<ParamField path="productId" param-type="string" required="true">
+  Unique product identifier from your e-commerce platform.
+</ParamField>
+
+<ParamField query="affiliateTag" param-type="string" required="false">
+  Your affiliate tracking tag for commissions.
+</ParamField>
+
+Example affiliate link generation:
+
+```javascript
+const affiliateUrl = `https://shop.example.com/products/${productId}?tag=${affiliateTag}`;
+```
+
+## Webhook Setup
+
+Set up webhooks to receive notifications for events like new grooming tips published or subscriber signups.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to Dashboard > Integrations > Webhooks and click "New Webhook".
+    
+    Enter your endpoint URL: `https://your-webhook-url.com/webeard`.
+  </Step>
+  <Step title="Select Events" icon="settings">
+    Choose events: `tip.published`, `subscriber.new`.
+  </Step>
+  <Step title="Verify Endpoint" icon="check-circle">
+    Webeard sends a challenge payload. Respond with `200 OK`.
+  </Step>
+</Steps>
+
+Handle incoming webhooks securely:
+
+<CodeGroup tabs="Node.js,Python">
+  ````javascript
+  app.post('/webeard', (req, res) => {
+    const event = req.headers['x-webeard-event'];
+    const payload = req.body;
+    
+    if (event === 'tip.published') {
+      console.log('New tip:', payload.title);
+    }
+    
+    res.status(200).send('OK');
+  });
+  ````
+  ````python
+  from flask import Flask, request
+  
+  app = Flask(__name__)
+  
+  @app.route('/webeard', methods=['POST'])
+  def webhook():
+      event = request.headers.get('X-Webeard-Event')
+      payload = request.json
+      
+      if event == 'tip.published':
+          print(f'New tip: {payload["title"]}')
+      
+      return 'OK', 200
+  ````
+</CodeGroup>
+
+<ResponseField name="event" field-type="string" required="true">
+  The webhook event type, e.g., `tip.published`.
+</ResponseField>
+
+<ResponseField name="data" field-type="object">
+  Event-specific data like title or subscriber email.
+</ResponseField>
+
+<Callout kind="alert">
+  Always validate the `X-Webeard-Signature` header using HMAC SHA-256 with your webhook secret to prevent spoofing.
+</Callout>
+
+## API Access for Custom Extensions
+
+Build custom integrations using the full Webeard REST API at `https://api.example.com/v1`. Authenticate with `YOUR_API_KEY`.
+
+```mermaid
+sequenceDiagram
+  Client->>Webeard API: POST /v1/tips (Bearer YOUR_API_KEY)
+  Webeard API->>Database: Create tip
+  Database->>Webeard API: Success
+  Webeard API->>Client: 201 Created
+  Webeard API->>Webhook: Notify subscribers
+```
+
+<Expandable title="Advanced API Rate Limits" default-open="false">
+  The API enforces `{100 requests per minute}` per key. Monitor usage via dashboard analytics.
+</Expandable>
+
+Start with [Quickstart](/quickstart) for authentication setup.

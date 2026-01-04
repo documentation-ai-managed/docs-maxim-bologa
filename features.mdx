@@ -1,0 +1,124 @@
+---
+title: Core Features of Webeard
+description: Dive into the essential tools and functionalities that make Webeard a go-to platform for beard care and community.
+---
+
+## Overview
+
+Webeard empowers you to explore, share, and perfect your beard style. You access a vibrant gallery of user-submitted looks, engage in community discussions, follow expert grooming tutorials, and receive tailored recommendations. These core features help you maintain a sharp beard while connecting with fellow enthusiasts.
+
+<Callout kind="info">
+  Create a free account at `https://webeard.com` to unlock all features.
+</Callout>
+
+## Key Features
+
+Discover the essential tools at a glance.
+
+<Columns cols={2}>
+  <Card title="Beard Style Gallery" icon="image" href="#beard-gallery">
+    Browse thousands of real-world beard styles and inspirations.
+  </Card>
+  <Card title="Community Forums" icon="users" href="#community">
+    Join discussions and get advice from beard experts.
+  </Card>
+  <Card title="Grooming Tutorials" icon="play-circle" href="#tutorials">
+    Step-by-step videos and guides for perfect maintenance.
+  </Card>
+  <Card title="Personalized Recommendations" icon="zap" href="#recommendations">
+    AI-powered suggestions based on your profile and preferences.
+  </Card>
+</Columns>
+
+## Beard Style Gallery and Sharing
+
+Upload and share your beard transformations effortlessly.
+
+### Browse the Gallery
+
+Filter by style, length, and color to find inspiration matching your face shape.
+
+### Share Your Style
+
+<Steps>
+  <Step title="Upload Photo" icon="camera">
+    Select a high-quality photo of your beard from your device.
+  </Step>
+  <Step title="Add Details" icon="edit">
+    Tag your style (e.g., "full beard", "stubble") and add grooming products used.
+  </Step>
+  <Step title="Publish" icon="upload">
+    Share publicly or with specific communities for feedback.
+  </Step>
+</Steps>
+
+## Community Forums and Discussions
+
+Connect with over `50,000` members worldwide.
+
+<Tabs>
+  <Tab title="Web" icon="globe">
+    Access full forums via `https://webeard.com/forums` for threaded discussions.
+  </Tab>
+  <Tab title="Mobile App" icon="smartphone">
+    Reply on-the-go with push notifications for new mentions.
+  </Tab>
+</Tabs>
+
+<Expandable title="Forum Guidelines" default-open="true">
+  Follow rules like no spam and constructive feedback to keep discussions positive.
+</Expandable>
+
+## Grooming Tips and Tutorials
+
+Master maintenance with expert content.
+
+Watch video tutorials categorized by skill level: beginner, intermediate, advanced.
+
+```mermaid
+graph TD
+    A[Select Tutorial] --> B[Watch Video]
+    B --> C[Follow Steps]
+    C --> D[Upload Results]
+    D --> E[Get Community Feedback]
+```
+
+## Personalized Recommendations
+
+Webeard analyzes your profile (beard length, skin type, products) to suggest routines and styles.
+
+### Integrate Recommendations via API
+
+Fetch tailored tips programmatically.
+
+<CodeGroup tabs="JavaScript,Python">
+  ````javascript
+  const response = await fetch('https://api.example.com/v1/recommendations', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+    body: JSON.stringify({
+      beardLength: 'medium',
+      skinType: 'oily'
+    })
+  });
+  const data = await response.json();
+  console.log(data.recommendations);
+  ````
+
+  ````python
+  import requests
+
+  response = requests.post(
+      'https://api.example.com/v1/recommendations',
+      headers={'Authorization': f'Bearer {YOUR_API_KEY}'},
+      json={'beardLength': 'medium', 'skinType': 'oily'}
+  )
+  print(response.json()['recommendations'])
+  ````
+</CodeGroup>
+
+<Callout kind="tip">
+  Update your profile regularly for more accurate `{recommendations}`.
+</Callout>
+
+Ready to start? Head to the [quickstart](/quickstart) for setup.

@@ -1,0 +1,124 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, features, and improvements in Webeard.
+---
+
+## Recent Updates
+
+Stay current with Webeard releases. You receive automatic updates for security and performance improvements. Check the version in your dashboard under `Settings > About`.
+
+<Callout kind="info">
+  Enable notifications in your account settings to get email alerts for major releases.
+</Callout>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade Webeard to the latest version.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+    Export your data using the dashboard export tool.
+
+    ```
+    ```bash
+    webeard export --output backup.json
+    ```
+    ```
+  </Step>
+  <Step title="Check Current Version" icon="info">
+    Verify your installed version.
+
+````bash
+webeard --version
+````
+
+    Output example: `webeard 1.1.0`
+  </Step>
+  <Step title="Install Update" icon="download">
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm install webeard@latest --save
+````
+      </Tab>
+      <Tab title="yarn" icon="package">
+````bash
+yarn add webeard@latest
+````
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Restart Service" icon="refresh-cw">
+    Restart Webeard to apply changes.
+
+````bash
+webeard restart
+````
+  </Step>
+</Steps>
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Get started after upgrading.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Review updated auth flows.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    New config options available.
+  </Card>
+</Columns>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added community forums integration for user discussions
+- Introduced real-time notifications for post updates
+- Enhanced profile customization with avatar uploads
+
+## Improvements
+
+- Optimized image loading for 40% faster page renders
+- Better search indexing across all content types
+
+## Bug Fixes
+
+- Fixed mobile swipe gestures in the feed
+- Resolved dark mode toggle persistence issues
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["improvement", "bugfix"]}>
+
+## Improvements
+
+- Full mobile responsiveness with adaptive layouts
+- Touch-friendly navigation for tablets and phones
+- Improved accessibility with ARIA labels
+
+## Bug Fixes
+
+- Corrected feed refresh on pull-to-refresh
+- Fixed login state loss on network reconnect
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Initial platform launch with core posting and feed features
+- User authentication via email and social providers
+- Basic dashboard for content management
+
+## Breaking Changes
+
+- Updated API endpoints to `https://api.example.com/v1`
+- Required new `{API_KEY}` format for integrations
+
+</Update>
+
+## Previous Releases
+
+View older changelogs in the [GitHub releases page](https://github.com/webeard/releases). You report issues directly via the dashboard feedback form.

@@ -1,0 +1,135 @@
+---
+title: Getting Started with Webeard
+description: Quickly set up your account and explore the basics to start using Webeard right away.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+
+Before starting, ensure you have:
+- A valid email address
+- Access to your email inbox for verification
+- A modern web browser like Chrome or Firefox
+
+</Callout>
+
+## Step-by-Step Setup
+
+Follow these steps to create your account and perform your first beard style share.
+
+<Steps>
+  <Step title="Sign Up for an Account" icon="user-plus">
+    Visit the Webeard sign-up page at `https://app.webeard.com/signup`.
+
+    Fill in your details:
+
+    | Field       | Example Value              |
+    |-------------|----------------------------|
+    | Email       | user@example.com           |
+    | Password    | A strong password (8+ chars)|
+    | Username    | yourbeardname              |
+
+    Click **Create Account**.
+  </Step>
+
+  <Step title="Verify Your Email" icon="mail">
+    Check your inbox at `user@example.com` for a verification email from Webeard.
+
+    Click the verification link. If you don't see it, check your spam folder.
+
+    <Callout kind="tip">
+      Verification expires in 24 hours. Resend from the login page if needed.
+    </Callout>
+  </Step>
+
+  <Step title="Complete Profile Setup" icon="settings">
+    Log in at `https://app.webeard.com/login`.
+
+    Navigate to **Profile** > **Edit**.
+
+    Upload a profile photo and select your beard type preferences:
+    - Style: `Full Beard`, `Goatee`, etc.
+    - Length: `Short`, `Medium`, `Long`
+
+    Save changes.
+  </Step>
+
+  <Step title="Access the Dashboard" icon="layout-dashboard">
+    After setup, go to `https://app.webeard.com/dashboard`.
+
+    You'll see your feed, style suggestions, and sharing tools.
+
+    <Image
+      src="https://via.placeholder.com/800x400/3B82F6/white?text=Webeard+Dashboard"
+      alt="Webeard dashboard overview showing feed and sharing options"
+      width="800"
+      height="400"
+    />
+  </Step>
+
+  <Step title="Share Your First Beard Style" icon="share-2">
+    On the dashboard, click **New Post**.
+
+    Upload a photo of your beard and add details:
+
+    ```json
+    {
+      "style": "Viking",
+      "length": "Long",
+      "products": ["Oil A", "Comb B"],
+      "tips": "Daily trim recommended"
+    }
+    ```
+
+    Click **Share** to post to your feed.
+  </Step>
+</Steps>
+
+## Platform-Specific Login
+
+If you're using the API for automation, use these examples.
+
+<CodeGroup tabs="JavaScript,cURL">
+  ```javascript
+  const response = await fetch('https://api.example.com/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: 'user@example.com',
+      password: 'your-password'
+    })
+  });
+  const data = await response.json();
+  console.log(data.token); // Use this for dashboard API calls
+  ```
+
+  ```bash
+  curl -X POST https://api.example.com/auth/login \
+    -H "Content-Type: application/json" \
+    -d '{
+      "email": "user@example.com",
+      "password": "your-password"
+    }'
+  ```
+</CodeGroup>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Explore Features" icon="zap" href="/introduction">
+    Dive into advanced beard styling tools and community features.
+  </Card>
+
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your account with API keys and advanced auth.
+  </Card>
+
+  <Card title="Customization" icon="settings" href="/configuration">
+    Configure notifications and style preferences.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  Congratulations! You've shared your first beard style. Join the Webeard community to get feedback and tips.
+</Callout>
